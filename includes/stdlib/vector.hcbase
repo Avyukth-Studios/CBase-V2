@@ -1,0 +1,4 @@
+fn vector_push as push(var auto values, var auto value);
+fn vector_size as size(var auto values) -> int;
+fn vector_clear as clear(var auto values);
+fn vector_empty as empty(var auto values) -> bool;

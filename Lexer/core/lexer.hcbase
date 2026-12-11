@@ -1,0 +1,38 @@
+import vector;
+
+enum TokenType [
+    KEYWORD,
+    IDENTIFIER,
+    SYMBOLS,
+    STRING,
+    INT,
+    CHAR,
+    BOOL,
+    AUTO,
+    DOUBLE,
+    VOID
+]
+
+struct Tokens [
+    var TokenType TokenType;
+    var string Value;
+]
+
+class Lexer [
+    private:
+        vector<string> Symbol;
+        vector<string> Keywords;
+        vector<Tokens> tokens;
+        string input;
+        int index;
+
+    public:
+        fn lexer(string source) -> void;
+        fn keywords() -> void;
+        fn Symbols() -> void;
+        fn ParseString() -> void;
+        fn ParseInt() -> void;
+        fn ParseDouble() -> void;
+        fn ParseChar() -> void;
+        fn ParseBool() -> void;
+]

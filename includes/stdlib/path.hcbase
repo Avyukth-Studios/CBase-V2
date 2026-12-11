@@ -1,0 +1,4 @@
+fn path_join as join(var string left, var string right) -> string;
+fn path_filename as filename(var string value) -> string;
+fn path_extension as extension(var string value) -> string;
+fn path_parent as parent(var string value) -> string;

@@ -1,0 +1,15 @@
+fn map_set as set(var auto values, var auto key, var auto value) [
+    values[key] = value;
+]
+
+fn map_contains as contains(var auto values, var auto key) -> bool [
+    return values.find(key) != values.end();
+]
+
+fn map_remove as remove(var auto values, var auto key) -> bool [
+    return values.erase(key) > 0;
+]
+
+fn map_size as size(var auto values) -> int [
+    return values.size();
+]

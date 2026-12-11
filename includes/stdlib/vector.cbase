@@ -1,0 +1,15 @@
+fn vector_push as push(var auto values, var auto value) [
+    values.push_back(value);
+]
+
+fn vector_size as size(var auto values) -> int [
+    return values.size();
+]
+
+fn vector_clear as clear(var auto values) [
+    values.clear();
+]
+
+fn vector_empty as empty(var auto values) -> bool [
+    return values.empty();
+]

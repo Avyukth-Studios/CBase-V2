@@ -1,0 +1,11 @@
+fn math_abs as abs(var double value) -> double;
+fn math_sqrt as sqrt(var double value) -> double;
+fn math_pow as pow(var double base, var double exponent) -> double;
+fn math_min as min(var double left, var double right) -> double;
+fn math_max as max(var double left, var double right) -> double;
+fn math_sin as sin(var double value) -> double;
+fn math_cos as cos(var double value) -> double;
+fn math_tan as tan(var double value) -> double;
+fn math_log as log(var double value) -> double;
+fn math_floor as floor(var double value) -> double;
+fn math_ceil as ceil(var double value) -> double;

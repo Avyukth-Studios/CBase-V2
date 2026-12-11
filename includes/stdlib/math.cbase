@@ -1,0 +1,129 @@
+fn math_abs as abs(var double value) -> double [
+    if (value < 0.0) [
+        return -value;
+    ]
+    return value;
+]
+
+fn math_sqrt as sqrt(var double value) -> double [
+    if (value <= 0.0) [
+        return 0.0;
+    ]
+    var double estimate = value;
+    if (estimate < 1.0) [
+        estimate = 1.0;
+    ]
+    var int iteration = 0;
+    while (iteration < 32) [
+        estimate = (estimate + value / estimate) / 2.0;
+        iteration = iteration + 1;
+    ]
+    return estimate;
+]
+
+fn math_pow as pow(var double base, var double exponent) -> double [
+    var int count = 0;
+    var double result = 1.0;
+    var bool negativeExponent = exponent < 0.0;
+    var double magnitude = exponent;
+    if (negativeExponent) [
+        magnitude = -magnitude;
+    ]
+    while (count < magnitude) [
+        result = result * base;
+        count = count + 1;
+    ]
+    if (negativeExponent) [
+        return 1.0 / result;
+    ]
+    return result;
+]
+
+fn math_min as min(var double left, var double right) -> double [
+    if (left < right) [
+        return left;
+    ]
+    return right;
+]
+
+fn math_max as max(var double left, var double right) -> double [
+    if (left > right) [
+        return left;
+    ]
+    return right;
+]
+
+fn math_sin as sin(var double value) -> double [
+    var double pi = 3.141592653589793;
+    while (value > pi) [
+        value = value - 2.0 * pi;
+    ]
+    while (value < -pi) [
+        value = value + 2.0 * pi;
+    ]
+    var double term = value;
+    var double result = value;
+    var int index = 1;
+    while (index < 12) [
+        term = -term * value * value / ((2 * index) * (2 * index + 1));
+        result = result + term;
+        index = index + 1;
+    ]
+    return result;
+]
+
+fn math_cos as cos(var double value) -> double [
+    var double pi = 3.141592653589793;
+    while (value > pi) [
+        value = value - 2.0 * pi;
+    ]
+    while (value < -pi) [
+        value = value + 2.0 * pi;
+    ]
+    var double term = 1.0;
+    var double result = 1.0;
+    var int index = 1;
+    while (index < 12) [
+        term = -term * value * value / ((2 * index - 1) * (2 * index));
+        result = result + term;
+        index = index + 1;
+    ]
+    return result;
+]
+
+fn math_tan as tan(var double value) -> double [
+    return math_sin(value) / math_cos(value);
+]
+
+fn math_log as log(var double value) -> double [
+    if (value <= 0.0) [
+        return 0.0;
+    ]
+    var double z = (value - 1.0) / (value + 1.0);
+    var double squared = z * z;
+    var double term = z;
+    var double result = 0.0;
+    var int denominator = 1;
+    while (denominator < 160) [
+        result = result + term / denominator;
+        term = term * squared;
+        denominator = denominator + 2;
+    ]
+    return 2.0 * result;
+]
+
+fn math_floor as floor(var double value) -> double [
+    var int whole = value;
+    if (value < whole) [
+        whole = whole - 1;
+    ]
+    return whole;
+]
+
+fn math_ceil as ceil(var double value) -> double [
+    var int whole = value;
+    if (value > whole) [
+        whole = whole + 1;
+    ]
+    return whole;
+]

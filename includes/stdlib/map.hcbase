@@ -1,0 +1,4 @@
+fn map_set as set(var auto values, var auto key, var auto value);
+fn map_contains as contains(var auto values, var auto key) -> bool;
+fn map_remove as remove(var auto values, var auto key) -> bool;
+fn map_size as size(var auto values) -> int;

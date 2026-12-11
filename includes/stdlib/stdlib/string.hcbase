@@ -1,0 +1,7 @@
+fn string_length as length(var string value) -> int;
+fn string_substr as substr(var string value, var int start, var int count) -> string;
+fn string_find as find(var string value, var string needle) -> int;
+fn string_replace as replace(var string value, var string oldValue, var string newValue) -> string;
+fn string_split as split(var string value, var string delimiter) -> vector<string>;
+fn string_append as append(var string value, var string suffix) -> string;
+fn string_compare as compare(var string left, var string right) -> int;

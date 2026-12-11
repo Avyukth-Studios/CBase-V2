@@ -1,0 +1,53 @@
+import string;
+
+fn path_join as join(var string left, var string right) -> string [
+    var int leftLength = string_length(left);
+    var int rightLength = string_length(right);
+    if (rightLength > 0 && (right[0] == '/' || right[0] == '\\')) [
+        return right;
+    ]
+    if (leftLength == 0) [
+        return right;
+    ]
+    var char last = left[leftLength - 1];
+    if (last == '/' || last == '\\') [
+        return left + right;
+    ]
+    return left + "/" + right;
+]
+
+fn path_filename as filename(var string value) -> string [
+    var int length = string_length(value);
+    var int index = length - 1;
+    while (index >= 0) [
+        if (value[index] == '/' || value[index] == '\\') [
+            return string_substr(value, index + 1, length - index - 1);
+        ]
+        index = index - 1;
+    ]
+    return value;
+]
+
+fn path_extension as extension(var string value) -> string [
+    var string name = path_filename(value);
+    var int length = string_length(name);
+    var int index = length - 1;
+    while (index > 0) [
+        if (name[index] == '.') [
+            return string_substr(name, index, length - index);
+        ]
+        index = index - 1;
+    ]
+    return "";
+]
+
+fn path_parent as parent(var string value) -> string [
+    var int index = string_length(value) - 1;
+    while (index >= 0) [
+        if (value[index] == '/' || value[index] == '\\') [
+            return string_substr(value, 0, index + 1);
+        ]
+        index = index - 1;
+    ]
+    return "";
+]

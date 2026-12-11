@@ -1,0 +1,117 @@
+import vector;
+
+fn string_length as length(var string value) -> int [
+    var int count = 0;
+    while (count < value.size()) [
+        count = count + 1;
+    ]
+    return count;
+]
+
+fn string_substr as substr(var string value, var int start, var int count) -> string [
+    var string result = "";
+    var int index = 0;
+    while (index < count) [
+        result += value[start + index];
+        index = index + 1;
+    ]
+    return result;
+]
+
+fn string_find as find(var string value, var string needle) -> int [
+    var int valueLength = string_length(value);
+    var int needleLength = string_length(needle);
+    var int start = 0;
+    while (start + needleLength <= valueLength) [
+        var int offset = 0;
+        var bool matches = true;
+        while (offset < needleLength && matches) [
+            if (value[start + offset] != needle[offset]) [
+                matches = false;
+            ]
+            offset = offset + 1;
+        ]
+        if (matches) [
+            return start;
+        ]
+        start = start + 1;
+    ]
+    return -1;
+]
+
+fn string_replace as replace(var string value, var string oldValue, var string newValue) -> string [
+    var string result = "";
+    var int valueLength = string_length(value);
+    var int oldLength = string_length(oldValue);
+    var int index = 0;
+    if (oldLength == 0) [
+        return value;
+    ]
+    while (index < valueLength) [
+        var bool matches = index + oldLength <= valueLength;
+        var int offset = 0;
+        while (offset < oldLength && matches) [
+            if (value[index + offset] != oldValue[offset]) [
+                matches = false;
+            ]
+            offset = offset + 1;
+        ]
+        if (matches) [
+            result += newValue;
+            index += oldLength;
+        ] else [
+            result += value[index];
+            index = index + 1;
+        ]
+    ]
+    return result;
+]
+
+fn string_split as split(var string value, var string delimiter) -> vector<string> [
+    var vector<string> result = {};
+    var int valueLength = string_length(value);
+    var int delimiterLength = string_length(delimiter);
+    var int start = 0;
+    var int index = 0;
+    if (delimiterLength == 0) [
+        vector.push(result, value);
+        return result;
+    ]
+    while (index + delimiterLength <= valueLength) [
+        if (string_substr(value, index, delimiterLength) == delimiter) [
+            vector.push(result, string_substr(value, start, index - start));
+            index += delimiterLength;
+            start = index;
+        ] else [
+            index = index + 1;
+        ]
+    ]
+    vector.push(result, string_substr(value, start, valueLength - start));
+    return result;
+]
+
+fn string_append as append(var string value, var string suffix) -> string [
+    return value + suffix;
+]
+
+fn string_compare as compare(var string left, var string right) -> int [
+    var int leftLength = string_length(left);
+    var int rightLength = string_length(right);
+    var int index = 0;
+    while (index < leftLength && index < rightLength) [
+        if (left[index] < right[index]) [
+            return -1;
+        ]
+        if (left[index] > right[index]) [
+            return 1;
+        ]
+        index = index + 1;
+    ]
+    if (leftLength < rightLength) [
+        return -1;
+    ]
+    if (leftLength > rightLength) [
+        return 1;
+    ]
+    return 0;
+]
