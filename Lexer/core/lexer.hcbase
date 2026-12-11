@@ -21,14 +21,14 @@ struct Tokens [
 class Lexer [
     private:
         vector<string> Symbol;
-        vector<string> Keywords;
+        vector<string> keywords;
         vector<Tokens> tokens;
         string input;
         int index;
 
     public:
-        fn lexer(string source) -> void;
-        fn keywords() -> void;
+        fn lexer(var string source) -> void;
+        fn keywords(var string source) -> void;
         fn Symbols() -> void;
         fn ParseString() -> void;
         fn ParseInt() -> void;

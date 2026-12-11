@@ -1,0 +1,49 @@
+import vector;
+import io;
+
+fn keywords(var string source) -> void [
+    if(i >= source.size()) [
+        eprintln("Error 404: Out Of Bounds / unexpected EOF (End Of Output)");
+    ]
+
+    while(i < source.size()) [
+        ++i;
+    ]
+
+    var string currentword = source.substr(start, i - start);
+
+    if(currentword.empty) [
+        eprint("Error 404: No input provided / Not found Or EOF");
+    ]
+
+    else [
+        if(currentword == "int") [
+            vector.push(tokens, TokenType::INT);
+        ]
+        else if(currentword == "string") [
+            vector.push(tokens, TokenType::STRING);
+        ]
+        else if(currentword == "float") [
+            vector.push(tokens, TokenType::FLOAT);
+        ]
+        else if(currentword == "char") [
+            vector.push(tokens, TokenType::CHAR);
+        ]
+        else if(currentword == "true" || currentword == "false") [
+            vector.push(tokens, TokenType::BOOL);
+        ]
+        else if(currentword == "void") [
+            vector.push(tokens, TokenType::VOID);
+        ]
+        else if(currentword == "auto") [
+            vector.push(tokens, TokenType::AUTO);
+        ]
+        else if(currentword == lexer::keywords) [
+            vector.push(tokens, TokenType::KEYWORD, currentword);
+        ]
+        else [
+            vector.push(tokens, TokenType::IDENTIFIER, currentword);
+        ]
+    ]
+
+]
