@@ -10,7 +10,7 @@ enum TokenType [
     BOOL,
     AUTO,
     DOUBLE,
-    VOID
+    VOID,
 ]
 
 struct Tokens [
@@ -20,19 +20,23 @@ struct Tokens [
 
 class Lexer [
     private:
-        vector<string> Symbol;
-        vector<string> keywords;
+        vector<string> Symbol = {"->", "<", ">", "==", "=",  "!=", ">=", "<=", "[",
+                                                  "]", "(", ")",  "||", "!",  "&&", ";", "++", "--",
+                                                  "+=", "-=", "*=", "/=", "%=", "+", "-", "*", "/", "%",
+                                                  "\"\"", ",", ".", ":", "~", "&"};
+        vector<string> keywords = {
+        "fn",   "if",   "else", "for","while", "break", "continue", "const", "global", "var",  "auto",  "return",   "import", "else if",
+        "class", "public", "private", "int", "double", "char", "bool", "string", "void", "ptr", "struct"};
+
         vector<Tokens> tokens;
-        string input;
-        int index;
 
     public:
         fn lexer(var string source) -> void;
-        fn keywords(var string source) -> void;
-        fn Symbols() -> void;
-        fn ParseString() -> void;
-        fn ParseInt() -> void;
-        fn ParseDouble() -> void;
-        fn ParseChar() -> void;
-        fn ParseBool() -> void;
+        fn keywords(var string source, var int i) -> void;
+        fn Symbols(var string source, var int i) -> void;
+        fn ParseString(var string source, var int i) -> string;
+        fn ParseInt(var string source, var int i) -> string;
+        fn ParseDouble(var string source, var int i) -> string;
+        fn ParseChar(var string source, var int i) -> string
+        fn ParseBool(var string source, var int i) -> bool;
 ]

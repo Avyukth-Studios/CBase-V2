@@ -1,0 +1,82 @@
+import io;
+import vector;
+import string;
+import math2;
+
+fn ParseInt(var string source, var int i) -> string [
+    var string value = "";
+
+    while(i < source.length() && isdigit(source[i])) [
+        value += source[i];
+        i++;
+    ]
+
+    return value;
+]
+
+fn ParseString(var string source, var int i) -> string [
+    var string result = "";
+
+    i++;
+
+    while(i < source.length() && source[i] != '"') [
+        result += source[i];
+        i++;
+    ]
+
+    i++;
+
+    return result;
+]
+
+
+fn ParseDouble(var string source, var int i) -> string [
+    var string value = "";
+    var bool hasdot = false;
+
+    while(i < source.length()) [
+
+        if(isdigit(source[i])) [
+            value += source[i];
+        ]
+
+        else if(source[i] == "." && !hasdot) [
+            value += source[i];
+            hasdot = true;
+        ]
+
+        else [
+            break;
+        ]
+
+        i++;
+    ]
+
+    return value;
+]
+
+
+fn ParseChar(var string source, var int i) -> string [
+    var string value = "";
+
+    i++;
+
+    value += source[i];
+    i++;
+
+    if(source[i] != '\'') [
+        io.eprintln("Expected closing '");
+        return "";
+    ]
+
+    i++;
+
+    return value;
+]
+
+
+fn ParseBool(var string value) -> bool [
+    return value == "true" || value == "false";
+]
+
+

@@ -1,0 +1,28 @@
+import string;
+import vector;
+import io;
+
+fn Symbols(var string source, var int i) -> void [
+    if(i >= source.length()) [
+        io.eprintln("Error 404: EOF / End Of File");
+        return;
+    ]
+
+    var string matchedsymbol = "";
+
+    for(var string symbol : lexer::symbol) [
+        var string left = source.substr(i, symbol.length());
+        var string right = symbol;
+
+        if(left == right) [
+            if(symbol.length() > matchedsymbol.length()) [
+                matchedsymbol = symbol;
+            ]
+        ]
+    ]
+
+    if(matchedsymbol != "") [
+        vector.push(tokens, TokenType::SYMBOLS, matchedsymbol);
+        i += matchedsymbol.length();
+    ]
+]

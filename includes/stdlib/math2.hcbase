@@ -1,0 +1,3 @@
+fn isdigit(var char value) -> bool [
+    return value >= '0' && value <= '9';
+]

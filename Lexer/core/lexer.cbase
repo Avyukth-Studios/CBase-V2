@@ -1,0 +1,83 @@
+import string;
+import io;
+import vector;
+import math2;
+
+fn lexer(var string source) -> void [
+    var int i = 0;
+
+    while(i < source.length()) [
+
+        if(source[i] == ' ' ||
+           source[i] == '\n' ||
+           source[i] == '\t') [
+            i++;
+            continue;
+        ]
+
+        if(source[i] == '"') [
+            tokens.push(
+                Tokens[
+                    TokenType = STRING,
+                    Value = ParseString(source, i)
+                ]
+            );
+            continue;
+        ]
+
+        if(source[i] == '\'') [
+            tokens.push(
+                Tokens[
+                    TokenType = CHAR,
+                    Value = ParseChar(source, i)
+                ]
+            );
+            continue;
+        ]
+
+        if(isdigit(source[i])) [
+
+            var string number = ParseDouble(source, i);
+
+            if(number.contains(".")) [
+                tokens.push(
+                    Tokens[
+                        TokenType = DOUBLE,
+                        Value = number
+                    ]
+                );
+            ]
+
+            else [
+                tokens.push(
+                    Tokens[
+                        TokenType = INT,
+                        Value = number
+                    ]
+                );
+            ]
+
+            continue;
+        ]
+
+        if(isalpha(source[i]) || source[i] == '_') [
+
+            var string identifier = keywords(source, i);
+
+            if(identifier == "true" ||
+               identifier == "false") [
+
+                tokens.push(
+                    Tokens[
+                        TokenType = BOOL,
+                        Value = identifier
+                    ]
+                );
+            ]
+
+            continue;
+        ]
+
+        Symbols(source, i);
+    ]
+]

@@ -1,19 +1,20 @@
 import vector;
 import io;
+import string;
 
-fn keywords(var string source) -> void [
-    if(i >= source.size()) [
-        eprintln("Error 404: Out Of Bounds / unexpected EOF (End Of Output)");
+fn keywords(var string source, var int i) -> void [
+    if(i >= source.length()) [
+        io.eprintln("Error 404: Out Of Bounds / unexpected EOF (End Of Output)");
     ]
 
-    while(i < source.size()) [
+    while(i < source.length()) [
         ++i;
     ]
 
     var string currentword = source.substr(start, i - start);
 
     if(currentword.empty) [
-        eprint("Error 404: No input provided / Not found Or EOF");
+        io.eprint("Error 404: No input provided / Not found Or EOF");
     ]
 
     else [
