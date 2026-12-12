@@ -1,0 +1,59 @@
+import vector;
+import string;
+import math2;
+import io;
+
+
+class ASTnode [
+    private:
+        struct ASTnode [
+            var string NodeType;
+            var string Value;
+            vector<ASTnode> Children;
+        ]
+        enum NodeType [
+            PROGRAM,
+
+            VARIABLE_DECLARATION,
+            VARIABLE_NAME,
+            VARIABLE_TYPE,
+            VARIABLE_VALUE,
+
+            FUNCTION_DECLARATION,
+            FUNCTION_NAME,
+            FUNCTION_PARAMETERS,
+            FUNCTION_BODY,
+
+            ENUM_DECLARATION,
+            ENUM_NAME,
+
+            CLASS_DECLARATION,
+            CLASS_NAME,
+            CLASS_BODY,
+
+            IF_STATEMENT,
+            ELSE_IF_STATEMENT,
+            ELSE_STATEMENT,
+
+            FOR_LOOP,
+            WHILE_LOOP,
+
+            RETURN_STATEMENT,
+            BREAK_STATEMENT,
+            CONTINUE_STATEMENT,
+
+            DATA_TYPES,
+            INT,
+            STRING,
+            FLOAT,
+            CHAR,
+            BOOL,
+            AUTO,
+            VOID,
+            IDENTIFIER,
+ 
+            MATCH_STATEMENT,
+            MATCH_CASE,
+        ]
+
+]

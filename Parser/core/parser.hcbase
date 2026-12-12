@@ -1,0 +1,22 @@
+import vector;
+import string;
+import math2;
+import io;
+import Lexer/core/lexer;
+import AST/core/ast;
+
+
+class VariableDeclaration [
+    public:
+        fn ParseVarDecl(var int& i) -> void;
+        fn ParseIdentifier(var int& i) -> void;
+        fn ParseDataType(var int& i) -> void;
+        fn ParseValue(var int& i) -> void;
+        fn FunctionAndVariableValue(var int& i) -> void;
+
+        var ASTnode::Node VariableDeclarationNode;
+        var ASTnode::Node Identifier;
+        var ASTnode::Node DataType;
+        var ASTnode::Node Value;
+]
+

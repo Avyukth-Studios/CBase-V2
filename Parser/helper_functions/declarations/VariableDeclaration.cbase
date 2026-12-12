@@ -1,0 +1,71 @@
+import AST/core/ast;
+import Lexer/core/lexer;
+import Parser/core/parser;
+import io;
+
+fn VariableDeclaration::ParseVarDecl(var int& i) -> void [
+    ParseDataType(i);
+    ParseIdentifier(i);
+    ParseValue(i);
+    ParseFunctionAndVariableValue(i);
+]
+
+fn VariableDeclaration::ParseIdentifier(var int i) -> void[
+    if(i < 0 || i >= vector.size(tokens)) [
+        io.eprint("Error 404: EOF");
+    ]
+    if(Lexer::tokens[i].TokenType != TokenType::IDENTIFIER) [
+        io.eprint("Error Syntax: variable name expected");
+    ]
+
+    var ASTnode::Node Identifier;
+    var ASTnode::Node VariableDeclarationNode;
+
+    Identifier.NodeType = ASTnode::IDENTIFIER;
+    Identifier.Value = Lexer::tokens[i].Value;
+    ++i;
+
+    VariableDeclarationNode.Children.push(Identifier);
+]
+
+fn VariableDeclaration::ParseValue(var int& i) -> void {
+    if (i < 0 || static_cast<size_t>(i) >= Lexer::tokens.size()) {
+        std.cerr << "Syntax Error: unexpected end of input after '='\n";
+        return;
+    }
+
+    if (Lexer::tokens[i].TokenType == Lexer::INT) {
+        Value = ASTnode::MakeNode(ASTnode::INT, Lexer::tokens[i].Value);
+        ++i;
+    }
+    else if (Lexer::tokens[i].TokenType == Lexer::STRING) {
+        Value = ASTnode::MakeNode(ASTnode::STRING, Lexer::tokens[i].Value);
+        ++i;
+    }
+    else if (Lexer::tokens[i].TokenType == Lexer::DOUBLE) {
+        Value = ASTnode::MakeNode(ASTnode::DOUBLE, Lexer::tokens[i].Value);
+        ++i;
+    }
+    else if (Lexer::tokens[i].TokenType == Lexer::BOOL) {
+        Value = ASTnode::MakeNode(ASTnode::BOOL, Lexer::tokens[i].Value);
+        ++i;
+    }
+    else if (Lexer::tokens[i].TokenType == Lexer::CHAR) {
+        Value = ASTnode::MakeNode(ASTnode::CHAR, Lexer::tokens[i].Value);
+        ++i;
+    }
+    else if (Lexer::tokens[i].TokenType == Lexer::AUTO) {
+        Value = ASTnode::MakeNode(ASTnode::AUTO, Lexer::tokens[i].Value);
+        ++i;
+    }
+    else if (Lexer::tokens[i].TokenType == Lexer::IDENTIFIER) {
+        Value = ASTnode::MakeNode(ASTnode::IDENTIFIER, Lexer::tokens[i].Value);
+        ++i;
+    }
+    else {
+        std.cerr << "Syntax Error: unexpected or invalid variable value\n";
+        return;
+    }
+
+    VariableDeclarationNode.Children.push_back(Value);
+}

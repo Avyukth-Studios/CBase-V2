@@ -2,6 +2,9 @@ import string;
 import io;
 import vector;
 import math2;
+import Lexer/helperFunctions/keywords;
+import Lexer/helperFunctions/symbols;
+import Lexer/helperFunctions/datatypes;
 
 fn lexer(var string source) -> void [
     var int i = 0;
