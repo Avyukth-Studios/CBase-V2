@@ -1,0 +1,69 @@
+import helpers;
+import vector;
+import io;
+import lexer;
+import string;
+
+fn ConditionalStatement::ParseIfStmt(var int& i) -> void [
+    if(i < 0 || i >= vector.size(Lexer::tokens)) [
+        return;
+    ]
+
+    if(Lexer::tokens[i].Value != "if") [
+        return;
+    ]
+
+    ConditionalStatementNode = ASTnode::CreateNode("ConditionalStatement");
+
+    ++i; // Move past 'if'
+
+    ConditionNode = ASTnode::CreateNode("Condition");
+    ConditionalStatementNode.addChild(ConditionNode);
+
+    Helpers::ParseCondition(i);
+
+    BlockNode = ASTnode::CreateNode("Block");
+    ConditionalStatementNode.addChild(BlockNode);
+
+    Helpers::ParseBlock(i);
+]
+
+fn ConditionalStatement::ParseElseStatement(var int& i) -> void [
+    if(i < 0 || i >= vector.size(Lexer::tokens)) [
+        return;
+    ]
+
+    if(Lexer::tokens[i].Value != "else") [
+        return;
+    ]
+
+    ++i; // Move past 'else'
+
+    BlockNode = ASTnode::CreateNode("Block");
+    ConditionalStatementNode.addChild(BlockNode);
+
+    Helpers::ParseBlock(i);
+]
+
+fn ConditionalStatement::ParseElseIfStatement(var int& i) -> void [
+    if(i < 0 || i >= vector.size(Lexer::tokens)) [
+        return;
+    ]
+
+    if(Lexer::tokens[i].Value != "else" || Lexer::tokens[i + 1].Value != "if") [
+        return;
+    ]
+
+    ++i; // Move past 'else'
+    ++i; // Move past 'if'
+
+    ConditionNode = ASTnode::CreateNode("Condition");
+    ConditionalStatementNode.addChild(ConditionNode);
+
+    Helpers::ParseCondition(i);
+
+    BlockNode = ASTnode::CreateNode("Block");
+    ConditionalStatementNode.addChild(BlockNode);
+
+    Helpers::ParseBlock(i);
+]

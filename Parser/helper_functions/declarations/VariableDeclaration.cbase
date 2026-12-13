@@ -1,71 +1,198 @@
-import AST/core/ast;
-import Lexer/core/lexer;
-import Parser/core/parser;
 import io;
+import vector;
+import string;
+import Lexer/lexer;
+import AST/core/ast;
+import Parser/core/parser;
+
 
 fn VariableDeclaration::ParseVarDecl(var int& i) -> void [
-    ParseDataType(i);
+    var bool isPointer = false;
+
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: Unexpected End Of File");
+        return;
+    ]
+
+    if(Lexer::tokens[i].Value != "var") [
+        io.eprintln("Error Syntax: Var keyword not found");
+        return;
+    ]
+
+    ++i;
+
+    if(i < Lexer::tokens.size() &&
+       Lexer::tokens[i].Value == "*") [
+        isPointer = true;
+        ++i;
+    ]
+
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: Unexpected End Of File");
+        return;
+    ]
+
+    if(Lexer::tokens[i].TokenType != TokenType::IDENTIFIER) [
+        io.eprintln("Error Syntax: variable name expected");
+        return;
+    ]
+
     ParseIdentifier(i);
+
+    if(i < Lexer::tokens.size() &&
+       Lexer::tokens[i].Value == ":") [
+        ++i;
+        ParseType(i);
+    ]
+
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: Unexpected End Of File");
+        return;
+    ]
+
+    if(Lexer::tokens[i].Value != "=") [
+        io.eprintln("Error Syntax: No assignment Operator");
+        return;
+    ]
+
+    ++i;
+
     ParseValue(i);
-    ParseFunctionAndVariableValue(i);
+
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: Unexpected End Of File");
+        return;
+    ]
+
+    if(Lexer::tokens[i].Value != ";") [
+        io.eprintln("Error Syntax: expected ';' after variable declaration");
+        return;
+    ]
+
+    ++i;
 ]
 
-fn VariableDeclaration::ParseIdentifier(var int i) -> void[
-    if(i < 0 || i >= vector.size(tokens)) [
-        io.eprint("Error 404: EOF");
+fn VariableDeclaration::ParseIdentifier(var int& i) -> void [
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error 404: EOF");
+        return;
     ]
+
     if(Lexer::tokens[i].TokenType != TokenType::IDENTIFIER) [
-        io.eprint("Error Syntax: variable name expected");
+        io.eprintln("Error Syntax: variable name expected");
+        return;
     ]
 
     var ASTnode::Node Identifier;
-    var ASTnode::Node VariableDeclarationNode;
 
     Identifier.NodeType = ASTnode::IDENTIFIER;
     Identifier.Value = Lexer::tokens[i].Value;
+
     ++i;
 
     VariableDeclarationNode.Children.push(Identifier);
 ]
 
-fn VariableDeclaration::ParseValue(var int& i) -> void {
-    if (i < 0 || static_cast<size_t>(i) >= Lexer::tokens.size()) {
-        std.cerr << "Syntax Error: unexpected end of input after '='\n";
+fn VariableDeclaration::ParseType(var int& i) -> void [
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: type expected");
         return;
-    }
+    ]
 
-    if (Lexer::tokens[i].TokenType == Lexer::INT) {
-        Value = ASTnode::MakeNode(ASTnode::INT, Lexer::tokens[i].Value);
-        ++i;
-    }
-    else if (Lexer::tokens[i].TokenType == Lexer::STRING) {
-        Value = ASTnode::MakeNode(ASTnode::STRING, Lexer::tokens[i].Value);
-        ++i;
-    }
-    else if (Lexer::tokens[i].TokenType == Lexer::DOUBLE) {
-        Value = ASTnode::MakeNode(ASTnode::DOUBLE, Lexer::tokens[i].Value);
-        ++i;
-    }
-    else if (Lexer::tokens[i].TokenType == Lexer::BOOL) {
-        Value = ASTnode::MakeNode(ASTnode::BOOL, Lexer::tokens[i].Value);
-        ++i;
-    }
-    else if (Lexer::tokens[i].TokenType == Lexer::CHAR) {
-        Value = ASTnode::MakeNode(ASTnode::CHAR, Lexer::tokens[i].Value);
-        ++i;
-    }
-    else if (Lexer::tokens[i].TokenType == Lexer::AUTO) {
-        Value = ASTnode::MakeNode(ASTnode::AUTO, Lexer::tokens[i].Value);
-        ++i;
-    }
-    else if (Lexer::tokens[i].TokenType == Lexer::IDENTIFIER) {
-        Value = ASTnode::MakeNode(ASTnode::IDENTIFIER, Lexer::tokens[i].Value);
-        ++i;
-    }
-    else {
-        std.cerr << "Syntax Error: unexpected or invalid variable value\n";
+    if(
+        Lexer::tokens[i].TokenType != TokenType::I64 &&
+        Lexer::tokens[i].TokenType != TokenType::I32 &&
+        Lexer::tokens[i].TokenType != TokenType::I28 &&
+        Lexer::tokens[i].TokenType != TokenType::I16 &&
+        Lexer::tokens[i].TokenType != TokenType::I8 &&
+
+        Lexer::tokens[i].TokenType != TokenType::U64 &&
+        Lexer::tokens[i].TokenType != TokenType::U32 &&
+        Lexer::tokens[i].TokenType != TokenType::U28 &&
+        Lexer::tokens[i].TokenType != TokenType::U16 &&
+        Lexer::tokens[i].TokenType != TokenType::U8 &&
+
+        Lexer::tokens[i].TokenType != TokenType::F64 &&
+        Lexer::tokens[i].TokenType != TokenType::F32 &&
+        Lexer::tokens[i].TokenType != TokenType::F28 &&
+        Lexer::tokens[i].TokenType != TokenType::F16 &&
+        Lexer::tokens[i].TokenType != TokenType::F8 &&
+
+        Lexer::tokens[i].TokenType != TokenType::STRING &&
+        Lexer::tokens[i].TokenType != TokenType::BOOL &&
+        Lexer::tokens[i].TokenType != TokenType::CHAR &&
+        Lexer::tokens[i].TokenType != TokenType::VOID &&
+        Lexer::tokens[i].TokenType != TokenType::AUTO
+    ) [
+        io.eprintln("Error Syntax: invalid type");
         return;
-    }
+    ]
 
-    VariableDeclarationNode.Children.push_back(Value);
-}
+    var ASTnode::Node TypeNode;
+
+    TypeNode.NodeType = ASTnode::TYPE;
+    TypeNode.Value = Lexer::tokens[i].Value;
+
+    ++i;
+
+    if(
+        i < Lexer::tokens.size() &&
+        Lexer::tokens[i].Value == "*"
+    ) [
+        TypeNode.Value += "*";
+        ++i;
+    ]
+
+    VariableDeclarationNode.Children.push(TypeNode);
+]
+
+fn VariableDeclaration::ParseValue(var int& i) -> void [
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Syntax Error: unexpected end of input after '='");
+        return;
+    ]
+
+    var ASTnode::Node Value;
+
+    if(Lexer::tokens[i].TokenType == TokenType::IDENTIFIER) [
+        Value.NodeType = ASTnode::IDENTIFIER;
+        Value.Value = Lexer::tokens[i].Value;
+        ++i;
+    ]
+    else if(Lexer::tokens[i].TokenType == TokenType::INT) [
+        Value.NodeType = ASTnode::INT;
+        Value.Value = Lexer::tokens[i].Value;
+        ++i;
+    ]
+    else if(Lexer::tokens[i].TokenType == TokenType::STRING) [
+        Value.NodeType = ASTnode::STRING;
+        Value.Value = Lexer::tokens[i].Value;
+        ++i;
+    ]
+    else if(Lexer::tokens[i].TokenType == TokenType::DOUBLE) [
+        Value.NodeType = ASTnode::DOUBLE;
+        Value.Value = Lexer::tokens[i].Value;
+        ++i;
+    ]
+    else if(Lexer::tokens[i].TokenType == TokenType::BOOL) [
+        Value.NodeType = ASTnode::BOOL;
+        Value.Value = Lexer::tokens[i].Value;
+        ++i;
+    ]
+    else if(Lexer::tokens[i].TokenType == TokenType::CHAR) [
+        Value.NodeType = ASTnode::CHAR;
+        Value.Value = Lexer::tokens[i].Value;
+        ++i;
+    ]
+    else if(Lexer::tokens[i].TokenType == TokenType::AUTO) [
+        Value.NodeType = ASTnode::AUTO;
+        Value.Value = Lexer::tokens[i].Value;
+        ++i;
+    ]
+    else [
+        io.eprintln("Syntax Error: unexpected or invalid variable value");
+        return;
+    ]
+
+    VariableDeclarationNode.Children.push(Value);
+]

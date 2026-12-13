@@ -20,3 +20,23 @@ class VariableDeclaration [
         var ASTnode::Node Value;
 ]
 
+class ConditionalStatement [
+    public:
+        fn ParseIfStmt(var int& i) -> void;
+        fn ParseElseStatement(var int& i) -> void;
+        fn ParseElseIfStatement(var int& i) -> void;
+
+        var ASTnode::Node ConditionalStatementNode;
+        var ASTnode::Node ConditionNode;
+        var ASTnode::Node BlockNode;
+]
+
+class LoopStatement [
+    public:
+        fn ParseWhileLoop(var int& i) -> void;
+        fn ParseForLoop(var int& i) -> void;
+
+        var ASTnode::Node LoopStatementNode;
+        var ASTnode::Node ConditionNode;
+        var ASTnode::Node BlockNode;
+]

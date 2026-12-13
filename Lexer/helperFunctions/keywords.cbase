@@ -42,6 +42,51 @@ fn keywords(var string source, var int i) -> void [
         else if(currentword == lexer::keywords) [
             vector.push(tokens, TokenType::KEYWORD, currentword);
         ]
+        else if(currentword == "i64") [
+            vector.push(tokens, TokenType::I64, currentword);
+        ]
+        else if(currentword == "i32") [
+            vector.push(tokens, TokenType::I32, currentword);
+        ]
+        else if(currentword == "i28") [
+            vector.push(tokens, TokenType::I28, currentword);
+        ]
+        else if(currentword == "i16") [
+            vector.push(tokens, TokenType::I16, currentword);
+        ]
+        else if(currentword == "i8") [
+            vector.push(tokens, TokenType::I8, currentword);
+        ]
+        else if(currentword == "u64") [
+            vector.push(tokens, TokenType::U64, currentword);
+        ]
+        else if(currentword == "u32") [
+            vector.push(tokens, TokenType::U32, currentword);
+        ]
+        else if(currentword == "u28") [
+            vector.push(tokens, TokenType::U28, currentword);
+        ]
+        else if(currentword == "u16") [
+            vector.push(tokens, TokenType::U16, currentword);
+        ]
+        else if(currentword == "u8") [
+            vector.push(tokens, TokenType::U8, currentword);
+        ]
+        else if(currentword == "f64") [
+            vector.push(tokens, TokenType::F64, currentword);
+        ]
+        else if(currentword == "f32") [
+            vector.push(tokens, TokenType::F32, currentword);
+        ]
+        else if(currentword == "f28") [
+            vector.push(tokens, TokenType::F28, currentword);
+        ]
+        else if(currentword == "f16") [
+            vector.push(tokens, TokenType::F16, currentword);
+        ]
+        else if(currentword == "f8") [
+            vector.push(tokens, TokenType::F8, currentword);
+        ]
         else [
             vector.push(tokens, TokenType::IDENTIFIER, currentword);
         ]

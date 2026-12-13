@@ -1,0 +1,5 @@
+class Helpers [
+    public:
+        fn ParseCondition(var int i) -> void;
+        fn ParseBlock(var int i) -> void;
+]

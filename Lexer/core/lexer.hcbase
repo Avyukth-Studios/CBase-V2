@@ -11,6 +11,26 @@ enum TokenType [
     AUTO,
     DOUBLE,
     VOID,
+
+    I32,
+    I64,
+    I28,
+    I16,
+    I8,
+
+    U32,
+    U64,
+    U28,
+    U16,
+    U8,
+
+    F64,
+    F32,
+    F28,
+    F16,
+    F8,
+    
+
 ]
 
 struct Tokens [

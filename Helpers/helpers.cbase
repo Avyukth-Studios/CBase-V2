@@ -1,0 +1,74 @@
+import Helpers;
+import io;
+import vector;
+variableDeclaration vd;
+
+fn Helpers::ParseCondition(var int i) -> void [
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: Unexpected End Of File");
+        return;
+    ]
+    if(Lexer::tokens[i].Value != "(") [
+        io.eprintln("Error Syntax: Expected LBracket");
+        return;
+    ]
+    else [
+        ++i;
+    ]
+
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: Unexpected End Of File");
+        return;
+    ]
+    if(Lexer::tokens[i].Value != ">" || Lexer::tokens[i].Value != "<" || Lexer::tokens[i].Value != "==" || Lexer::tokens[i].Value != "!=") [
+        io.eprintln("Error Syntax: Expected Comparison Operator");
+        return;
+    ]
+    else [
+        ++i;
+    ]
+    if(i < 0 || i >= Lexer::tokens.size()) [
+        io.eprintln("Error EOF: Unexpected End Of File");
+        return;
+    ]
+    if(Lexer::tokens[i].Value != ")") [
+        io.eprintln("Error Syntax: Expected RBracket");
+        return;
+    ]
+    else [
+        ++i;
+    ]
+]
+
+fn Helpers::ParseBlock(var int i) -> void [
+    if(i < 0 || i >= vector.size(tokens)) [
+        io.eprintln("Unexpected EOF or End Of File");
+    ]
+    if(Lexer::tokens[i].Value != "{") [
+        io.eprintln("Error Syntax: Expected LCurly");
+        return;
+    ]
+    else [
+        ++i;
+    ]
+
+    if(i < 0 || i >= vector.size(tokens)) [
+        io.eprintln("Unexpected EOF or End Of File");
+    ]
+    while(i < vector.size(tokens) && Lexer::tokens[i].Value != "}") [
+        //add required parsing logic here for statements inside the block
+        // For now, just incrementing i to avoid infinite loop
+        vd.ParseVarDecl(i); 
+        ++i;
+    ]
+    if(i < 0 || i >= vector.size(tokens)) [
+        io.eprintln("Unexpected EOF or End Of File");
+    ]
+    if(Lexer::tokens[i].Value != "}") [
+        io.eprintln("Error Syntax: Expected RCurly");
+        return;
+    ]
+    else [
+        ++i;
+    ]
+]

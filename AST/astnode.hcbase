@@ -51,6 +51,7 @@ class ASTnode [
             AUTO,
             VOID,
             IDENTIFIER,
+            TYPE,
  
             MATCH_STATEMENT,
             MATCH_CASE,
